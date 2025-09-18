@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, useRef, useCallback } from "react";
-import { Play, Pause, SkipBack, SkipForward, Repeat, Shuffle } from "lucide-react";
+import { Play } from "lucide-react";
 
 /* ==========================================================
    ENHANCED 3D RING CAROUSEL WITH SCROLL ANIMATIONS
@@ -102,7 +102,8 @@ export default function PortfolioCarousel() {
   }, [visibleSlots]);
 
   return (
-    <div className="min-h-screen w-full text-foreground relative overflow-x-hidden bg-animated">
+    <div className="min-h-screen w-full text-foreground relative overflow-x-hidden">
+      <BackdropAnimation />
       <StyleTokens />
 
       {/* Enhanced Header */}
@@ -179,8 +180,8 @@ export default function PortfolioCarousel() {
       </section>
 
       {/* Enhanced Footer */}
-      <footer className="max-w-7xl mx-auto px-6 pt-10 pb-20 text-center text-muted-foreground animate-fade-in" style={{ animationDelay: '1s' }}>
-        <p>© {new Date().getFullYear()} Dova. Built with enhanced animations and scroll effects.</p>
+      <footer className="max-w-7xl mx-auto px-6 pt-16 pb-32 text-center text-muted-foreground animate-fade-in" style={{ animationDelay: '1s' }}>
+        <p>© {new Date().getFullYear()} Adam Polat. Professional video editing portfolio.</p>
       </footer>
     </div>
   );
@@ -188,8 +189,8 @@ export default function PortfolioCarousel() {
 
 function OrbitRing({ slot, setSlot, n, visibleSlots, step }: { slot: number; setSlot: (s: number) => void; n: number; visibleSlots: number; step: number }) {
   // Geometry — SMALLER ring + pushed back look
-  const rx = 360; // horizontal radius (px) — smaller
-  const ry = 200; // vertical radius (px) — smaller
+  const rx = 380; // horizontal radius (px) — slightly larger for 8 items
+  const ry = 220; // vertical radius (px) — slightly larger for 8 items
   const centerYOffset = 80; // bottom-centre positioning
   const ringScale = 0.92; // pull the whole ring "back" a touch
 
@@ -222,14 +223,17 @@ function OrbitRing({ slot, setSlot, n, visibleSlots, step }: { slot: number; set
         {cards.map((c) => (
           <div
             key={c.s}
-            className="absolute left-1/2 top-1/2 will-change-transform cursor-pointer hover-glow"
+            className="absolute left-1/2 top-1/2 will-change-transform cursor-pointer"
             style={{
               transform: `translate(calc(-50% + ${c.x}px), calc(-50% + ${centerYOffset + c.y}px)) scale(${c.scale})`,
               transition: "all 700ms cubic-bezier(.22,.61,.36,1)",
               opacity: c.opacity,
               zIndex: 100 + c.z,
             }}
-            onClick={() => setSlot(c.s)}
+            onClick={(e) => {
+              e.preventDefault();
+              setSlot(c.s);
+            }}
             aria-current={c.active}
           >
             <VideoCard title={items[c.itemIdx].title} active={c.active} />
@@ -241,51 +245,48 @@ function OrbitRing({ slot, setSlot, n, visibleSlots, step }: { slot: number; set
 }
 
 function VideoCard({ title, active }: { title: string; active?: boolean }) {
+  const [isPlaying, setIsPlaying] = useState(false);
   const sizeCls = active ? "w-[240px] md:w-[300px]" : "w-[150px] md:w-[200px]";
   
   return (
     <div className={sizeCls}>
       <div className={active ? "frame-retro animate-glow-pulse" : "frame-base"}>
         <div className={active ? "frame-retro-inner" : "frame-base-inner"}>
-          {/* video placeholder 1080x1920 ratio */}
-          <div className="aspect-[9/16] bg-muted flex items-center justify-center text-muted-foreground transition-all duration-300 hover:scale-105">
-            <span className="text-sm">Video Placeholder</span>
+          {/* video placeholder with proper hover */}
+          <div className="aspect-[9/16] bg-muted/90 backdrop-blur-sm border border-border/50 rounded-lg flex items-center justify-center text-muted-foreground transition-all duration-300 hover:bg-muted/70 hover:border-brand/30">
+            <span className="text-sm opacity-60">Video Placeholder</span>
           </div>
         </div>
       </div>
 
       {/* Enhanced player controls */}
-      <div className="mt-3">
-        <div className="h-[2px] bg-white/30 rounded-full relative">
+      <div className="mt-3 px-2">
+        <div className="h-[2px] bg-muted/60 rounded-full relative">
           <div 
             className="h-[2px] bg-gradient-to-r from-brand to-brand-2 rounded-full transition-all duration-500" 
-            style={{ width: active ? "48%" : "22%" }} 
+            style={{ width: isPlaying ? "0%" : "0%" }} 
           />
-          <div className="absolute -top-[3px] left-[48%] h-2 w-2 rounded-full bg-brand shadow-glow" />
+          <div 
+            className="absolute -top-[3px] h-2 w-2 rounded-full bg-brand shadow-glow transition-all duration-500" 
+            style={{ left: isPlaying ? "0%" : "0%" }}
+          />
         </div>
-        <div className="mt-2 flex items-center justify-center text-foreground/80">
-          <div className="flex items-center gap-4">
-            <button className="icon-ghost hover:scale-110 transition-transform" aria-label="Shuffle">
-              <Shuffle className="h-5 w-5"/>
-            </button>
-            <button className="icon-ghost hover:scale-110 transition-transform" aria-label="Previous">
-              <SkipBack className="h-6 w-6"/>
-            </button>
-            <button className="btn-retro btn-circle btn-circle-lg hover-glow" aria-label={active ? "Pause" : "Play"}>
-              {active ? <Pause className="h-5 w-5"/> : <Play className="h-5 w-5"/>}
-            </button>
-            <button className="icon-ghost hover:scale-110 transition-transform" aria-label="Next">
-              <SkipForward className="h-6 w-6"/>
-            </button>
-            <button className="icon-ghost hover:scale-110 transition-transform" aria-label="Repeat">
-              <Repeat className="h-5 w-5"/>
+        <div className="mt-3 flex items-center justify-center text-foreground/80">
+          <div className="flex items-center gap-3">
+            <button className="btn-retro btn-circle btn-circle-lg hover-glow" 
+              onClick={(e) => {
+                e.stopPropagation();
+                setIsPlaying(!isPlaying);
+              }}
+              aria-label="Play">
+              <Play className="h-5 w-5"/>
             </button>
           </div>
         </div>
       </div>
 
       {/* Enhanced title */}
-      <div className="mt-2 text-center text-sm text-muted-foreground hover:text-foreground transition-colors duration-300">
+      <div className="mt-3 text-center text-sm text-muted-foreground hover:text-foreground transition-colors duration-300 px-2">
         {title}
       </div>
     </div>
@@ -479,6 +480,45 @@ function StyleTokens() {
         background-size: 200% 100%;
         animation: text-shimmer 3s ease-in-out infinite;
       }
+
+      /* Backdrop Animation */
+      .backdrop-glow {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        pointer-events: none;
+        background: 
+          radial-gradient(circle at 20% 30%, hsl(var(--brand) / 0.03) 0%, transparent 50%),
+          radial-gradient(circle at 80% 70%, hsl(var(--brand-2) / 0.02) 0%, transparent 50%),
+          radial-gradient(circle at 40% 80%, hsl(var(--brand-3) / 0.02) 0%, transparent 50%);
+        opacity: 0;
+        transition: opacity 1s ease;
+      }
+      
+      .backdrop-glow.active {
+        opacity: 1;
+      }
     `}</style>
+  );
+}
+
+function BackdropAnimation() {
+  const [scrollY, setScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => setScrollY(window.scrollY);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <div 
+      className={`backdrop-glow ${scrollY > 100 ? 'active' : ''}`}
+      style={{
+        transform: `translateY(${scrollY * 0.1}px)`,
+      }}
+    />
   );
 }

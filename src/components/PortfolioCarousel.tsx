@@ -71,7 +71,7 @@ export default function PortfolioCarousel() {
   // We rotate by RING SLOTS (not item index). Item shown = slot % n.
   const [slot, setSlot] = useState(0);
   const n = items.length;
-  const visibleSlots = n; // use exactly the number of items for even spacing
+  const visibleSlots = 16; // fixed ring resolution for spacing
   const step = 360 / visibleSlots; // per-slot angle in degrees
 
   const headerReveal = useScrollReveal();
@@ -94,8 +94,8 @@ export default function PortfolioCarousel() {
   // Keyboard nav
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowRight") setSlot((s) => (s + 1) % visibleSlots);
-      if (e.key === "ArrowLeft") setSlot((s) => (s - 1 + visibleSlots) % visibleSlots);
+      if (e.key === "ArrowRight") setSlot((s) => (s + 2) % visibleSlots);
+      if (e.key === "ArrowLeft") setSlot((s) => (s - 2 + visibleSlots) % visibleSlots);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -152,13 +152,13 @@ export default function PortfolioCarousel() {
           </p>
           <div className={`mt-6 flex items-center justify-center gap-3 reveal-up d3 ${heroReveal.isVisible ? 'animate' : ''}`}>
             <ShinyPill 
-              onClick={() => setSlot((s) => (s + 1) % visibleSlots)}
+              onClick={() => setSlot((s) => (s + 2) % visibleSlots)}
               className="hover-glow"
             >
               Prev
             </ShinyPill>
             <ShinyPill 
-              onClick={() => setSlot((s) => (s - 1 + visibleSlots) % visibleSlots)}
+              onClick={() => setSlot((s) => (s - 2 + visibleSlots) % visibleSlots)}
               className="hover-glow"
             >
               Next
@@ -211,7 +211,7 @@ function OrbitRing({ slot, setSlot, n, visibleSlots, step }: { slot: number; set
       const opacity = 0.35 + depth * 0.65; // 0.35..1
       const z = Math.round(depth * 1000);
       const active = s === (slot % visibleSlots + visibleSlots) % visibleSlots;
-      const itemIdx = s % n;
+      const itemIdx = Math.floor((s * n) / visibleSlots);
 
       return { s, itemIdx, x, y, depth, scale, opacity, z, active };
     });
@@ -220,7 +220,7 @@ function OrbitRing({ slot, setSlot, n, visibleSlots, step }: { slot: number; set
   return (
     <div className="relative h-[640px] md:h-[700px] flex items-center justify-center">
       <div className="relative w-full h-full">
-        {cards.map((c) => (
+        {cards.filter((c) => c.s % 2 === 0).map((c) => (
           <div
             key={c.s}
             className="absolute left-1/2 top-1/2 will-change-transform cursor-pointer"

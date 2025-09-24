@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, useRef, useCallback } from "react";
-import { Play } from "lucide-react";
+import { Play, SkipForward, SkipBack, Pause } from "lucide-react";
 
 /* ==========================================================
    ENHANCED 3D RING CAROUSEL WITH SCROLL ANIMATIONS
@@ -152,13 +152,13 @@ export default function PortfolioCarousel() {
           </p>
           <div className={`mt-6 flex items-center justify-center gap-3 reveal-up d3 ${heroReveal.isVisible ? 'animate' : ''}`}>
             <ShinyPill 
-              onClick={() => setSlot((s) => (s - 1 + visibleSlots) % visibleSlots)}
+              onClick={() => setSlot((s) => (s + 1) % visibleSlots)}
               className="hover-glow"
             >
               Prev
             </ShinyPill>
             <ShinyPill 
-              onClick={() => setSlot((s) => (s + 1) % visibleSlots)}
+              onClick={() => setSlot((s) => (s - 1 + visibleSlots) % visibleSlots)}
               className="hover-glow"
             >
               Next
@@ -272,14 +272,28 @@ function VideoCard({ title, active }: { title: string; active?: boolean }) {
           />
         </div>
         <div className="mt-3 flex items-center justify-center text-foreground/80">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
+            <button className="icon-ghost" 
+              onClick={(e) => {
+                e.stopPropagation();
+              }}
+              aria-label="Previous">
+              <SkipBack className="h-4 w-4"/>
+            </button>
             <button className="btn-retro btn-circle btn-circle-lg hover-glow" 
               onClick={(e) => {
                 e.stopPropagation();
                 setIsPlaying(!isPlaying);
               }}
-              aria-label="Play">
-              <Play className="h-5 w-5"/>
+              aria-label={isPlaying ? "Pause" : "Play"}>
+              {isPlaying ? <Pause className="h-5 w-5"/> : <Play className="h-5 w-5"/>}
+            </button>
+            <button className="icon-ghost" 
+              onClick={(e) => {
+                e.stopPropagation();
+              }}
+              aria-label="Skip">
+              <SkipForward className="h-4 w-4"/>
             </button>
           </div>
         </div>

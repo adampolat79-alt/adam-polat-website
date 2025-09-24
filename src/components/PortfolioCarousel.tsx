@@ -71,7 +71,7 @@ export default function PortfolioCarousel() {
   // We rotate by RING SLOTS (not item index). Item shown = slot % n.
   const [slot, setSlot] = useState(0);
   const n = items.length;
-  const visibleSlots = Math.max(16, n); // fill the ring → no gaps
+  const visibleSlots = n; // use exactly the number of items for even spacing
   const step = 360 / visibleSlots; // per-slot angle in degrees
 
   const headerReveal = useScrollReveal();

@@ -13,6 +13,10 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        'sans': ['SF Pro Text', 'Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        'rounded': ['SF Pro Rounded', 'SF Pro Text', 'Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -87,15 +91,21 @@ export default {
         },
         "text-shimmer": {
           "0%": { backgroundPosition: "-200% center" },
+          "50%": { backgroundPosition: "0% center" },
           "100%": { backgroundPosition: "200% center" },
         },
         "glow-pulse": {
-          "0%, 100%": { boxShadow: "0 0 20px hsl(var(--brand-glow) / 0.4)" },
-          "50%": { boxShadow: "0 0 40px hsl(var(--brand-glow) / 0.8)" },
+          "0%, 100%": { boxShadow: "0 0 15px hsl(var(--brand-glow) / 0.3)" },
+          "50%": { boxShadow: "0 0 25px hsl(var(--brand-glow) / 0.6)" },
         },
         "rotate-slow": {
           "0%": { transform: "rotate(0deg)" },
           "100%": { transform: "rotate(360deg)" },
+        },
+        "gradient-shift": {
+          "0%": { backgroundPosition: "0% 0%" },
+          "50%": { backgroundPosition: "100% 0%" },
+          "100%": { backgroundPosition: "0% 0%" },
         },
       },
       animation: {
@@ -106,8 +116,9 @@ export default {
         "slide-in-right": "slide-in-right 0.8s ease-out",
         "scale-in": "scale-in 0.5s ease-out",
         "text-shimmer": "text-shimmer 3s ease-in-out infinite",
-        "glow-pulse": "glow-pulse 2s ease-in-out infinite",
+        "glow-pulse": "glow-pulse 3s ease-in-out infinite",
         "rotate-slow": "rotate-slow 20s linear infinite",
+        "gradient-shift": "gradient-shift 6s ease-in-out infinite",
       },
     },
   },

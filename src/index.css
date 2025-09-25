@@ -1,9 +1,242 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /* Enhanced Design System - Premium Portfolio Animations */
 @layer base {
+  * {
+    font-family: 'SF Pro Text', 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+  
+  button, .btn-retro, .icon-ghost {
+    font-family: 'SF Pro Rounded', 'SF Pro Text', 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+  
+  /* Enhanced shine effect for "Just results" text */
+  .animate-text-shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent 40%,
+      rgba(255, 255, 255, 0.8) 50%,
+      rgba(255, 255, 255, 0.9) 55%,
+      transparent 60%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    animation: text-shimmer 2.5s ease-in-out infinite !important;
+    position: relative;
+    display: inline-block;
+  }
+  
+  .animate-text-shimmer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent 40%,
+      rgba(195, 100%, 70%, 0.6) 50%,
+      rgba(195, 100%, 70%, 0.8) 55%,
+      transparent 60%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: text-shimmer 2.5s ease-in-out infinite !important;
+    z-index: -1;
+    filter: blur(2px);
+  }
+  
+  /* Gradient animation for "Just results" text */
+  .hero-title span:nth-child(2) {
+    background: linear-gradient(90deg, #ffffff, #c9e7ff, #7cc1ff, #ffffff, #c9e7ff, #7cc1ff, #ffffff) !important;
+    background-size: 400% 100% !important;
+    background-clip: text !important;
+    -webkit-background-clip: text !important;
+    animation: gradient-shift 4s ease-in-out infinite !important;
+    color: transparent !important;
+    position: relative !important;
+    display: inline-block !important;
+  }
+
+  /* Mobile-only optimizations */
+  @media (max-width: 640px) {
+    /* Mobile header - single row layout with more height */
+    .mobile-header {
+      padding: 1rem 1rem !important;
+      flex-direction: row !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      gap: 0.75rem !important;
+      min-height: 3.5rem !important;
+    }
+    
+    .mobile-header .flex {
+      gap: 0.5rem !important;
+    }
+    
+    /* Mobile header buttons - bigger for better touch */
+    .mobile-header button {
+      padding: 0.5rem 0.875rem !important;
+      font-size: 0.8rem !important;
+      min-width: auto !important;
+      white-space: nowrap !important;
+      height: 2.25rem !important;
+    }
+    
+    /* Mobile logo sizing - prevent overlap */
+    .mobile-header img {
+      height: 1.75rem !important;
+      width: auto !important;
+      object-fit: contain !important;
+      display: block !important;
+    }
+    
+    .mobile-header .relative.group {
+      height: 1.75rem !important;
+      width: auto !important;
+      margin-right: 0.5rem !important;
+      display: flex !important;
+      align-items: center !important;
+    }
+    
+    /* Mobile logo gradient overlay */
+    .mobile-header .absolute.inset-0 {
+      height: 1.75rem !important;
+      width: auto !important;
+      mask-size: contain !important;
+      -webkit-mask-size: contain !important;
+    }
+    
+    /* Mobile header text - prevent overlap */
+    .mobile-header .flex.items-center {
+      gap: 0.5rem !important;
+    }
+    
+    /* Mobile header logo container - add spacing */
+    .mobile-header .flex.items-center.gap-3 {
+      margin-right: 0.5rem !important;
+      padding-right: 0.25rem !important;
+    }
+    
+    /* Mobile logo fallback - ensure text shows if logo fails */
+    .mobile-header .flex.items-center.gap-3 span {
+      font-size: 1rem !important;
+      font-weight: 600 !important;
+      color: white !important;
+    }
+    
+    /* Mobile logo error handling */
+    .mobile-header img[style*="display: none"] + .absolute {
+      display: none !important;
+    }
+    
+    /* Mobile hero section - better alignment */
+    .mobile-hero-section {
+      padding: 0 1.5rem !important;
+      margin-top: 1.5rem !important;
+      text-align: center !important;
+      max-width: 100% !important;
+    }
+    
+    /* Mobile hero title - bigger and better aligned */
+    .mobile-hero-title {
+      font-size: 2.5rem !important;
+      line-height: 1.1 !important;
+      margin-bottom: 0.75rem !important;
+      text-align: center !important;
+      letter-spacing: -0.025em !important;
+    }
+    
+    /* Mobile hero subtitle - better aligned */
+    .mobile-hero-subtitle {
+      font-size: 1rem !important;
+      margin-top: 0.5rem !important;
+      margin-bottom: 1rem !important;
+      text-align: center !important;
+      line-height: 1.4 !important;
+      max-width: 90% !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+    
+    /* Mobile button container - hide prev/next buttons */
+    .mobile-button-container {
+      display: none !important;
+    }
+    
+    /* Mobile container - single card approach */
+    .mobile-ring-container {
+      height: 100vh !important;
+      margin-top: 0 !important;
+      position: relative !important;
+      touch-action: pan-y !important;
+      user-select: none !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-start !important;
+      align-items: center !important;
+      padding-top: 2rem !important;
+    }
+    
+    
+    
+    /* Mobile footer - compact */
+    .mobile-footer {
+      padding: 1rem !important;
+    }
+    
+    .mobile-footer-links {
+      gap: 0.5rem !important;
+      margin-bottom: 0.75rem !important;
+      flex-wrap: wrap !important;
+      justify-content: center !important;
+    }
+    
+    .mobile-footer-links a {
+      font-size: 0.75rem !important;
+      padding: 0.25rem 0.5rem !important;
+    }
+    
+    /* Mobile ring geometry - create proper mobile ring */
+    .mobile-ring-container .absolute {
+      /* Override desktop positioning for mobile ring */
+      transform: translate3d(calc(-50% + var(--mobile-x, 0px)), calc(-50% + var(--mobile-y, 0px)), 0) scale(var(--mobile-scale, 0.7)) !important;
+    }
+    
+    /* Mobile positioning - main card centered, others as dimmed overlay */
+    .mobile-ring-container .absolute:nth-child(1) { 
+      --mobile-x: 0px; 
+      --mobile-y: 0px; 
+      --mobile-scale: 1.0; 
+      opacity: 1 !important;
+    }
+    .mobile-ring-container .absolute:nth-child(2) { --mobile-x: 80px; --mobile-y: -60px; --mobile-scale: 0.2; }
+    .mobile-ring-container .absolute:nth-child(3) { --mobile-x: 120px; --mobile-y: -20px; --mobile-scale: 0.15; }
+    .mobile-ring-container .absolute:nth-child(4) { --mobile-x: 140px; --mobile-y: 40px; --mobile-scale: 0.1; }
+    .mobile-ring-container .absolute:nth-child(5) { --mobile-x: 100px; --mobile-y: 80px; --mobile-scale: 0.15; }
+    .mobile-ring-container .absolute:nth-child(6) { --mobile-x: 40px; --mobile-y: 100px; --mobile-scale: 0.2; }
+    .mobile-ring-container .absolute:nth-child(7) { --mobile-x: -40px; --mobile-y: 100px; --mobile-scale: 0.2; }
+    .mobile-ring-container .absolute:nth-child(8) { --mobile-x: -100px; --mobile-y: 80px; --mobile-scale: 0.15; }
+    .mobile-ring-container .absolute:nth-child(9) { --mobile-x: -140px; --mobile-y: 40px; --mobile-scale: 0.1; }
+    .mobile-ring-container .absolute:nth-child(10) { --mobile-x: -120px; --mobile-y: -20px; --mobile-scale: 0.15; }
+    .mobile-ring-container .absolute:nth-child(11) { --mobile-x: -80px; --mobile-y: -60px; --mobile-scale: 0.2; }
+    .mobile-ring-container .absolute:nth-child(12) { --mobile-x: -20px; --mobile-y: -80px; --mobile-scale: 0.2; }
+    .mobile-ring-container .absolute:nth-child(13) { --mobile-x: 20px; --mobile-y: -80px; --mobile-scale: 0.2; }
+    .mobile-ring-container .absolute:nth-child(14) { --mobile-x: 60px; --mobile-y: -40px; --mobile-scale: 0.15; }
+    .mobile-ring-container .absolute:nth-child(15) { --mobile-x: 80px; --mobile-y: 0px; --mobile-scale: 0.1; }
+    .mobile-ring-container .absolute:nth-child(16) { --mobile-x: -80px; --mobile-y: 0px; --mobile-scale: 0.1; }
+    .mobile-ring-container .absolute:nth-child(17) { --mobile-x: -60px; --mobile-y: -40px; --mobile-scale: 0.15; }
+    .mobile-ring-container .absolute:nth-child(18) { --mobile-x: 0px; --mobile-y: -100px; --mobile-scale: 0.2; }
+  }
   :root {
     /* Core Brand Colors */
     --background: 220 15% 6%;
@@ -107,12 +340,53 @@
   
   /* Interactive elements */
   .hover-glow {
-    transition: all 0.3s ease;
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+    will-change: transform, box-shadow;
   }
   
   .hover-glow:hover {
     box-shadow: var(--shadow-glow);
-    transform: translateY(-2px);
+    transform: translateY(-1px);
+  }
+
+  /* Frame styles */
+  .frame-base {
+    @apply relative p-4 bg-gradient-to-b from-white/10 to-transparent border border-white/20 rounded-xl backdrop-blur-sm;
+    box-shadow: var(--shadow-card);
+  }
+
+  .frame-base-inner {
+    @apply relative p-2 bg-gradient-to-b from-white/5 to-transparent border border-white/10 rounded-lg;
+  }
+
+  .frame-retro {
+    @apply relative p-4 bg-gradient-to-b from-white/15 to-transparent border border-white/30 rounded-xl backdrop-blur-sm;
+    background: var(--gradient-retro);
+    box-shadow: var(--shadow-retro);
+  }
+
+  .frame-retro-inner {
+    @apply relative p-2 bg-gradient-to-b from-white/10 to-transparent border border-white/20 rounded-lg;
+  }
+
+  /* Button styles */
+  .icon-ghost {
+    @apply p-2 rounded-lg transition-transform duration-200 hover:bg-white/10 hover:text-brand;
+    will-change: transform;
+  }
+
+  .btn-retro {
+    @apply relative overflow-hidden bg-gradient-to-b from-white/20 to-transparent border border-white/30 rounded-full backdrop-blur-sm;
+    background: var(--gradient-retro);
+    box-shadow: var(--shadow-retro);
+  }
+
+  .btn-circle {
+    @apply flex items-center justify-center;
+  }
+
+  .btn-circle-lg {
+    @apply w-12 h-12;
   }
   
   /* Background animations */
